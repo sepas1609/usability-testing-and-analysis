@@ -34,6 +34,7 @@ body {
 .stage { display: flex; justify-content: center; padding: 24px; }
 
 .phone {
+  position: relative;
   width: 390px;
   height: 780px;
   background: #ffffff;
@@ -62,8 +63,15 @@ body {
   border-bottom: 1px solid #e2e8f0;
 }
 
-.brand { font-size: 17px; color: #0284c7; }
-.tiny-link { border: none; background: none; font-size: 11px; color: #64748b; text-decoration: underline; cursor: pointer; margin-left: 8px; }
+.brand-wrap { display: flex; align-items: center; gap: 8px; }
+.brand-dot {
+  width: 24px; height: 24px; border-radius: 6px; background: #0284c7; color: #ffffff;
+  font-weight: 800; display: grid; place-items: center; font-size: 15px;
+}
+.brand { font-size: 17px; color: #0f172a; }
+.tiny-link { border: none; background: none; font-size: 11px; color: #64748b; text-decoration: underline; cursor: pointer; margin-left: 6px; }
+.auth-chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+.auth-chip.signed-in { background: #ecfdf5; color: #065f46; }
 
 .app-body { flex: 1; padding: 16px; overflow-y: auto; }
 .view { display: none; flex-direction: column; gap: 14px; }
@@ -72,15 +80,16 @@ body {
 .search-bar-wrap { display: flex; gap: 8px; align-items: center; }
 .search-bar-wrap input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; }
 
-/* v1 deliberately has small unlabeled filter icon & hidden chips */
+/* v1 deliberately preserves the audited usability flaws */
 .phone.v1 .filter-btn { width: 28px; height: 28px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; }
 .phone.v1 .filter-label { display: none; }
 .phone.v1 .quick-chips { display: none; }
 .phone.v1 .date-cell { width: 28px; height: 28px; font-size: 11px; }
+.phone.v1 .slot-cell { padding: 5px 8px; font-size: 11px; }
 .phone.v1 .bottom-nav { display: none; }
 .phone.v1 .v2-only { display: none; }
 
-/* v2 fixes all 4 findings */
+/* v2 implements all 4 report recommendations */
 .phone.v2 .v1-header-actions { display: none; }
 .phone.v2 .filter-btn {
   display: flex; align-items: center; gap: 6px; padding: 0 12px; height: 44px;
@@ -93,6 +102,7 @@ body {
 }
 .qchip.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 .phone.v2 .date-cell { width: 44px; height: 44px; font-size: 15px; font-weight: 600; }
+.phone.v2 .slot-cell { min-height: 44px; font-size: 13px; font-weight: 600; }
 
 .filter-drawer {
   background: #f8fafc;
@@ -126,8 +136,13 @@ body {
 .date-cell { border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; }
 .date-cell.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 
+.slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slot-cell { border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; }
+.slot-cell.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+.tz-note { font-weight: 500; color: #64748b; font-size: 11px; }
+
 .field-label { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
-.field-label select { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+.field-label select, .field-label input { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
 .req-star { color: #dc2626; }
 
 .btn-primary { padding: 11px 14px; border-radius: 10px; border: none; background: #0284c7; color: #ffffff; font-weight: 600; cursor: pointer; min-height: 44px; }
@@ -136,6 +151,7 @@ body {
 .btn-secondary { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; cursor: pointer; min-height: 44px; }
 .full { width: 100%; }
 
+.visits-stack { display: flex; flex-direction: column; gap: 10px; }
 .visit-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .visit-top { display: flex; justify-content: space-between; align-items: center; }
 .pill { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
@@ -147,11 +163,21 @@ body {
 
 .bottom-nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid #e2e8f0;
   background: #ffffff;
 }
 .bnav { border: none; background: none; padding: 12px 0; font-size: 12px; font-weight: 600; color: #64748b; min-height: 48px; cursor: pointer; }
 .bnav.active { color: #0284c7; }
+
+/* Modal */
+.qm-modal-backdrop {
+  position: absolute; inset: 0; background: rgba(15, 23, 42, 0.5);
+  display: grid; place-items: center; padding: 16px; z-index: 20;
+}
+.qm-modal { background: #ffffff; border-radius: 14px; width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.qm-modal-head { display: flex; justify-content: space-between; align-items: center; }
+.qm-close { border: none; background: #f1f5f9; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.qm-modal-body { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
 
 .hidden { display: none !important; }

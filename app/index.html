@@ -10,7 +10,7 @@
   <header class="lab-bar">
     <div>
       <strong>QuickMed Usability Lab</strong>
-      <span class="lab-sub">Test the exact v1 issues vs. v2 fixes from the report</span>
+      <span class="lab-sub">Interactive Patient App — Compare v1 Baseline Issues vs. v2 Fixes</span>
     </div>
     <div class="ver-switch">
       <button id="btn-v1" class="vbtn active" type="button">v1 Baseline (Tested)</button>
@@ -20,14 +20,19 @@
 
   <main class="stage">
     <div id="phone" class="phone v1">
-      <div class="status-bar"><span>9:41</span><span>QuickMed</span><span>100%</span></div>
+      <div class="status-bar"><span>9:41</span><span>QuickMed</span><span>5G • 100%</span></div>
 
       <div class="app-header">
-        <strong class="brand">QuickMed</strong>
+        <div class="brand-wrap">
+          <span class="brand-dot">+</span>
+          <strong class="brand">QuickMed</strong>
+        </div>
         <div id="v1-header-actions" class="v1-header-actions">
+          <button id="v1-book-link" class="tiny-link" type="button">Book</button>
           <button id="v1-visits-link" class="tiny-link" type="button">My Visits</button>
           <button id="v1-billing-link" class="tiny-link" type="button">Billing</button>
         </div>
+        <span id="v2-auth-chip" class="auth-chip v2-only">Guest</span>
       </div>
 
       <div id="app-body" class="app-body">
@@ -62,7 +67,7 @@
                 <option value="Male">Male</option>
               </select>
             </label>
-            <button id="btn-apply-filter" class="btn-primary small" type="button">Apply</button>
+            <button id="btn-apply-filter" class="btn-primary small" type="button">Apply Filters</button>
           </div>
 
           <ul id="doctors-list" class="doctors-list"></ul>
@@ -77,19 +82,27 @@
 
           <p class="field-label">Select Date</p>
           <div id="date-grid" class="date-grid">
-            <button class="date-cell" data-date="Dec 4" type="button">4</button>
-            <button class="date-cell" data-date="Dec 5" type="button">5</button>
-            <button class="date-cell active" data-date="Dec 6" type="button">6</button>
-            <button class="date-cell" data-date="Dec 7" type="button">7</button>
-            <button class="date-cell" data-date="Dec 8" type="button">8</button>
+            <button class="date-cell" data-date="Thu, Dec 4" type="button">4</button>
+            <button class="date-cell" data-date="Fri, Dec 5" type="button">5</button>
+            <button class="date-cell active" data-date="Sat, Dec 6" type="button">6</button>
+            <button class="date-cell" data-date="Sun, Dec 7" type="button">7</button>
+            <button class="date-cell" data-date="Mon, Dec 8" type="button">8</button>
+          </div>
+
+          <p class="field-label">Select Time Slot <span id="tz-note" class="tz-note v2-only">(Local Time • IST)</span></p>
+          <div id="slot-grid" class="slot-grid">
+            <button class="slot-cell active" data-slot="09:30 AM" type="button">09:30 AM</button>
+            <button class="slot-cell" data-slot="11:00 AM" type="button">11:00 AM</button>
+            <button class="slot-cell" data-slot="02:00 PM" type="button">02:00 PM</button>
+            <button class="slot-cell" data-slot="04:30 PM" type="button">04:30 PM</button>
           </div>
 
           <label class="field-label">
-            Insurance Plan <span id="req-star" class="req-star hidden">*</span>
+            <span>Insurance Plan <span id="req-star" class="req-star hidden">*</span></span>
             <select id="sel-insurance">
               <option value="">-- Select Insurance --</option>
-              <option value="BlueCross">BlueCross Student</option>
-              <option value="SelfPay">Self-Pay</option>
+              <option value="BlueCross Student">BlueCross Student</option>
+              <option value="Self-Pay ($35)">Self-Pay ($35)</option>
             </select>
           </label>
           <p id="booking-err" class="err-msg"></p>
@@ -97,17 +110,10 @@
           <p id="booking-ok" class="ok-msg"></p>
         </section>
 
-        <!-- View: My Visits (Reschedule & v2 PDF) -->
+        <!-- View: My Visits -->
         <section id="view-visits" class="view">
           <h3>My Visits</h3>
-          <div class="visit-card">
-            <div class="visit-top">
-              <strong>Dr. Ananya Rao (General)</strong>
-              <span class="pill upcoming">Upcoming</span>
-            </div>
-            <p id="upcoming-slot" class="muted">Fri, Dec 6 • 10:00 AM</p>
-            <button id="btn-reschedule" class="btn-secondary" type="button">Reschedule to Mon 2:00 PM</button>
-          </div>
+          <div id="upcoming-visits-list" class="visits-stack"></div>
 
           <div class="visit-card">
             <div class="visit-top">
@@ -120,7 +126,7 @@
           <p id="visit-toast" class="ok-msg"></p>
         </section>
 
-        <!-- View: Billing (v1 PDF buried here!) -->
+        <!-- View: Billing -->
         <section id="view-billing" class="view">
           <h3>Billing &amp; Invoices</h3>
           <div class="visit-card">
@@ -130,6 +136,26 @@
           </div>
           <p id="billing-toast" class="ok-msg"></p>
         </section>
+
+        <!-- View: Profile / Auth (v2) -->
+        <section id="view-profile" class="view">
+          <h3>Patient Account</h3>
+          <div id="auth-card" class="visit-card">
+            <label class="field-label">Email
+              <input id="patient-email" type="email" placeholder="patient@university.edu">
+            </label>
+            <label class="field-label">Password
+              <input id="patient-pass" type="password" placeholder="Min 4 chars">
+            </label>
+            <p id="auth-err" class="err-msg"></p>
+            <button id="btn-patient-signin" class="btn-primary full" type="button">Sign In</button>
+          </div>
+          <div id="signed-in-card" class="visit-card hidden">
+            <strong id="signed-in-email">patient@university.edu</strong>
+            <p class="muted">Verified Patient Profile • BlueCross Linked</p>
+            <button id="btn-patient-signout" class="btn-secondary full" type="button">Sign Out</button>
+          </div>
+        </section>
       </div>
 
       <!-- v2 Bottom Navigation -->
@@ -137,7 +163,19 @@
         <button class="bnav active" data-view="view-book" type="button">Book</button>
         <button class="bnav" data-view="view-visits" type="button">My Visits</button>
         <button class="bnav" data-view="view-billing" type="button">Billing</button>
+        <button class="bnav" data-view="view-profile" type="button">Profile</button>
       </nav>
+
+      <!-- Reschedule / PDF Preview Modal -->
+      <div id="qm-modal-backdrop" class="qm-modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="qm-modal">
+          <div class="qm-modal-head">
+            <strong id="qm-modal-title">Modal</strong>
+            <button id="qm-modal-close" class="qm-close" type="button">&times;</button>
+          </div>
+          <div id="qm-modal-body" class="qm-modal-body"></div>
+        </div>
+      </div>
     </div>
   </main>
 
