@@ -1,0 +1,25 @@
+participant_id,task_id,task_name,completed,time_sec,errors,seq_rating,notes
+P01,T1,Book General Consultation,1,38,0,6,Completed smoothly; paused briefly on insurance dropdown
+P01,T2,Filter by Female Dermatologist,1,64,2,4,Missed filter icon twice before spotting top-right funnel
+P01,T3,Reschedule Existing Visit,1,45,1,5,Looked in Profile first then found My Visits tab
+P01,T4,Download Visit Summary PDF,1,78,2,3,Expected PDF inside Past Visits instead of Billing
+P02,T1,Book General Consultation,1,31,0,7,Fastest completion; no errors
+P02,T2,Filter by Female Dermatologist,1,52,1,5,Found filter icon after 1 misclick on Sort
+P02,T3,Reschedule Existing Visit,1,39,0,6,Clear confirmation dialog
+P02,T4,Download Visit Summary PDF,1,71,2,3,Confused why medical summary is under Billing
+P03,T1,Book General Consultation,1,49,1,5,Tapped disabled Confirm button before selecting insurance
+P03,T2,Filter by Female Dermatologist,0,120,4,2,Gave up after 2 minutes; tried typing female in search bar
+P03,T3,Reschedule Existing Visit,1,61,1,5,Scrolled past Reschedule link on first pass
+P03,T4,Download Visit Summary PDF,0,115,3,2,Could not locate PDF download; checked Notifications tab
+P04,T1,Book General Consultation,1,58,2,5,Insurance field had no asterisk indicating required
+P04,T2,Filter by Female Dermatologist,1,88,3,3,Needed moderator hint on filter icon location
+P04,T3,Reschedule Existing Visit,1,74,2,4,Expected drag-and-drop or calendar tap
+P04,T4,Download Visit Summary PDF,1,96,3,2,Found it under Billing > Invoices by trial and error
+P05,T1,Book General Consultation,1,44,1,6,Minor hesitation on time-slot timezone label
+P05,T2,Filter by Female Dermatologist,1,73,2,4,Filter drawer took 2 attempts to apply
+P05,T3,Reschedule Existing Visit,1,53,1,5,Completed cleanly
+P05,T4,Download Visit Summary PDF,0,120,4,1,Abandoned task; reported broken feature
+P06,T1,Book General Consultation,0,125,4,2,Date-picker text too small; accidentally closed modal twice
+P06,T2,Filter by Female Dermatologist,0,130,5,1,Could not distinguish unlabeled filter icon from search
+P06,T3,Reschedule Existing Visit,0,118,3,2,Could not find My Visits; tapped Home repeatedly
+P06,T4,Download Visit Summary PDF,0,120,4,1,Gave up; menu labels too small and ambiguous

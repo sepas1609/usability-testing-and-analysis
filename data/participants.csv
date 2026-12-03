@@ -1,0 +1,7 @@
+participant_id,age_group,role,tech_comfort,device,session_type
+P01,18-24,Undergraduate Student,High,iPhone 14 (iOS 18),Moderated
+P02,25-34,Software Engineer,High,Pixel 8 (Android 15),Moderated
+P03,25-34,Marketing Analyst,Medium,iPhone 13 (iOS 17),Moderated
+P04,35-44,High School Teacher,Medium,Samsung A54 (Android 14),Moderated
+P05,18-24,Nursing Student,Medium,OnePlus 11 (Android 14),Unmoderated
+P06,55-64,Retired Accountant,Low,iPhone SE (iOS 17),Moderated
