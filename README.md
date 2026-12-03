@@ -25,6 +25,10 @@ A structured, reproducible **Usability Testing & Analysis** study evaluating **Q
 
 ```text
 usability-testing-and-analysis/
+├── app/
+│   ├── index.html          # Testable QuickMed app (v1 Baseline vs. v2 Fixed)
+│   ├── styles.css
+│   └── app.js
 ├── assets/
 │   └── svg/
 │       ├── 01-task-completion-and-time.svg
@@ -49,7 +53,14 @@ usability-testing-and-analysis/
 - [02 — Session Observations & Qualitative Feedback](docs/02-observations-and-feedback.md)
 - [03 — Findings Report & Design Improvement Recommendations](docs/03-findings-and-recommendations.md)
 
-## Reproducing the Analysis
+## Reproducing the Product & Analysis
+
+Open [app/index.html](app/index.html) in any browser (or serve locally) to test **QuickMed v1 (Baseline)** with the exact usability issues vs. **QuickMed v2 (Redesigned)**:
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000/app/
+```
 
 Recompute all task metrics, SUS scores, and SVG charts directly from the raw CSVs:
 

@@ -37,8 +37,17 @@ def test_readme_links_resolve() -> None:
         assert (ROOT / rel).exists(), f"Broken link in README.md: {rel}"
 
 
+def test_quickmed_app_exists() -> None:
+    app_html = ROOT / "app" / "index.html"
+    app_js = ROOT / "app" / "app.js"
+    assert app_html.exists() and app_js.exists(), "Missing testable QuickMed app files"
+    js_text = app_js.read_text(encoding="utf-8")
+    assert "v1-pdf-btn" in js_text and "v2-pdf-btn" in js_text, "Expected v1 vs v2 flows in app/app.js"
+
+
 if __name__ == "__main__":
     test_metrics_and_datasets()
     test_svg_charts_valid()
     test_readme_links_resolve()
+    test_quickmed_app_exists()
     print("All usability testing & analysis checks passed!")

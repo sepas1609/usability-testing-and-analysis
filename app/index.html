@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMed — Testable Product (v1 Baseline vs. v2 Improved)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lab-bar">
+    <div>
+      <strong>QuickMed Usability Lab</strong>
+      <span class="lab-sub">Test the exact v1 issues vs. v2 fixes from the report</span>
+    </div>
+    <div class="ver-switch">
+      <button id="btn-v1" class="vbtn active" type="button">v1 Baseline (Tested)</button>
+      <button id="btn-v2" class="vbtn" type="button">v2 Redesigned (Fixed)</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="phone" class="phone v1">
+      <div class="status-bar"><span>9:41</span><span>QuickMed</span><span>100%</span></div>
+
+      <div class="app-header">
+        <strong class="brand">QuickMed</strong>
+        <div id="v1-header-actions" class="v1-header-actions">
+          <button id="v1-visits-link" class="tiny-link" type="button">My Visits</button>
+          <button id="v1-billing-link" class="tiny-link" type="button">Billing</button>
+        </div>
+      </div>
+
+      <div id="app-body" class="app-body">
+        <!-- View: Book / Search Doctors -->
+        <section id="view-book" class="view active">
+          <div class="search-bar-wrap">
+            <input id="doc-search" type="search" placeholder="Search doctor name..." aria-label="Search doctors">
+            <button id="btn-filter-toggle" class="filter-btn" type="button" title="Filter">
+              <span class="funnel-ico">&#9699;</span>
+              <span class="filter-label">Filters</span>
+            </button>
+          </div>
+
+          <div id="quick-chips" class="quick-chips">
+            <button class="qchip" data-chip="Dermatology" type="button">Dermatology</button>
+            <button class="qchip" data-chip="Female" type="button">Female</button>
+            <button class="qchip" data-chip="Video" type="button">Video Consult</button>
+          </div>
+
+          <div id="filter-drawer" class="filter-drawer hidden">
+            <label>Specialty
+              <select id="sel-specialty">
+                <option value="All">All Specialties</option>
+                <option value="General">General</option>
+                <option value="Dermatology">Dermatology</option>
+              </select>
+            </label>
+            <label>Doctor Gender
+              <select id="sel-gender">
+                <option value="All">Any</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </label>
+            <button id="btn-apply-filter" class="btn-primary small" type="button">Apply</button>
+          </div>
+
+          <ul id="doctors-list" class="doctors-list"></ul>
+        </section>
+
+        <!-- View: Booking Form -->
+        <section id="view-booking-form" class="view">
+          <div class="sub-head">
+            <button id="btn-back-book" class="back-btn" type="button">&larr;</button>
+            <h3 id="booking-doc-name">Book Consultation</h3>
+          </div>
+
+          <p class="field-label">Select Date</p>
+          <div id="date-grid" class="date-grid">
+            <button class="date-cell" data-date="Dec 4" type="button">4</button>
+            <button class="date-cell" data-date="Dec 5" type="button">5</button>
+            <button class="date-cell active" data-date="Dec 6" type="button">6</button>
+            <button class="date-cell" data-date="Dec 7" type="button">7</button>
+            <button class="date-cell" data-date="Dec 8" type="button">8</button>
+          </div>
+
+          <label class="field-label">
+            Insurance Plan <span id="req-star" class="req-star hidden">*</span>
+            <select id="sel-insurance">
+              <option value="">-- Select Insurance --</option>
+              <option value="BlueCross">BlueCross Student</option>
+              <option value="SelfPay">Self-Pay</option>
+            </select>
+          </label>
+          <p id="booking-err" class="err-msg"></p>
+          <button id="btn-confirm-booking" class="btn-primary full" type="button">Confirm Booking</button>
+          <p id="booking-ok" class="ok-msg"></p>
+        </section>
+
+        <!-- View: My Visits (Reschedule & v2 PDF) -->
+        <section id="view-visits" class="view">
+          <h3>My Visits</h3>
+          <div class="visit-card">
+            <div class="visit-top">
+              <strong>Dr. Ananya Rao (General)</strong>
+              <span class="pill upcoming">Upcoming</span>
+            </div>
+            <p id="upcoming-slot" class="muted">Fri, Dec 6 • 10:00 AM</p>
+            <button id="btn-reschedule" class="btn-secondary" type="button">Reschedule to Mon 2:00 PM</button>
+          </div>
+
+          <div class="visit-card">
+            <div class="visit-top">
+              <strong>Dr. Priya Nair (Dermatology)</strong>
+              <span class="pill past">Past Visit</span>
+            </div>
+            <p class="muted">Nov 18 • Video Consultation</p>
+            <button id="v2-pdf-btn" class="btn-primary v2-only" type="button">Download Visit Summary (PDF)</button>
+          </div>
+          <p id="visit-toast" class="ok-msg"></p>
+        </section>
+
+        <!-- View: Billing (v1 PDF buried here!) -->
+        <section id="view-billing" class="view">
+          <h3>Billing &amp; Invoices</h3>
+          <div class="visit-card">
+            <strong>Invoice #QM-2041 — Nov 18</strong>
+            <p class="muted">Consultation Fee: $35.00 (Paid)</p>
+            <button id="v1-pdf-btn" class="btn-secondary" type="button">Visit Summary PDF</button>
+          </div>
+          <p id="billing-toast" class="ok-msg"></p>
+        </section>
+      </div>
+
+      <!-- v2 Bottom Navigation -->
+      <nav id="v2-bottom-nav" class="bottom-nav">
+        <button class="bnav active" data-view="view-book" type="button">Book</button>
+        <button class="bnav" data-view="view-visits" type="button">My Visits</button>
+        <button class="bnav" data-view="view-billing" type="button">Billing</button>
+      </nav>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
