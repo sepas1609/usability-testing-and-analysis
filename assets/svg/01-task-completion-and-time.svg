@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Task Completion Rate and Mean Time-on-Task</title>
+  <rect width="1120" height="480" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="46" font-size="20" font-weight="700" fill="#0F172A">QuickMed Usability Benchmark — Task Completion &amp; Time-on-Task (n = 6)</text>
+  <text x="40" y="70" font-size="13" fill="#475569">Computed directly from data/session_logs.csv (4 tasks × 6 participants = 24 trials)</text>
+  <text x="360" y="110" font-size="12" font-weight="700" fill="#4F46E5">COMPLETION RATE (%)</text>
+  <text x="760" y="110" font-size="12" font-weight="700" fill="#0F172A">MEAN TIME (SEC)</text>
+  <text x="40" y="158" font-size="14" font-weight="700" fill="#0F172A">T1: Book General Consultation</text>
+  <text x="40" y="178" font-size="12" fill="#64748B">Errors: 8 • Mean SEQ: 5.17/7</text>
+  <rect x="360" y="144" width="300" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="360" y="144" width="249" height="24" rx="6" fill="#059669"/>
+  <text x="619" y="161" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">83.3% (5/6)</text>
+  <rect x="760" y="144" width="264" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="760" y="144" width="126" height="24" rx="6" fill="#4F46E5"/>
+  <text x="896" y="161" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">57.5s</text>
+  <text x="40" y="236" font-size="14" font-weight="700" fill="#0F172A">T2: Filter by Female Dermatologist</text>
+  <text x="40" y="256" font-size="12" fill="#64748B">Errors: 17 • Mean SEQ: 3.17/7</text>
+  <rect x="360" y="222" width="300" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="360" y="222" width="200" height="24" rx="6" fill="#D97706"/>
+  <text x="570" y="239" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">66.7% (4/6)</text>
+  <rect x="760" y="222" width="264" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="760" y="222" width="193" height="24" rx="6" fill="#4F46E5"/>
+  <text x="963" y="239" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">87.8s</text>
+  <text x="40" y="314" font-size="14" font-weight="700" fill="#0F172A">T3: Reschedule Existing Visit</text>
+  <text x="40" y="334" font-size="12" fill="#64748B">Errors: 8 • Mean SEQ: 4.5/7</text>
+  <rect x="360" y="300" width="300" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="360" y="300" width="249" height="24" rx="6" fill="#059669"/>
+  <text x="619" y="317" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">83.3% (5/6)</text>
+  <rect x="760" y="300" width="264" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="760" y="300" width="143" height="24" rx="6" fill="#4F46E5"/>
+  <text x="913" y="317" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">65s</text>
+  <text x="40" y="392" font-size="14" font-weight="700" fill="#0F172A">T4: Download Visit Summary PDF</text>
+  <text x="40" y="412" font-size="12" fill="#64748B">Errors: 18 • Mean SEQ: 2/7</text>
+  <rect x="360" y="378" width="300" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="360" y="378" width="150" height="24" rx="6" fill="#DC2626"/>
+  <text x="520" y="395" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">50.0% (3/6)</text>
+  <rect x="760" y="378" width="264" height="24" rx="6" fill="#F1F5F9"/>
+  <rect x="760" y="378" width="220" height="24" rx="6" fill="#4F46E5"/>
+  <text x="990" y="395" font-size="12" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F172A">100s</text>
+</svg>
